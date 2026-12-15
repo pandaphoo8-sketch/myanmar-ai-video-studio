@@ -1,0 +1,7 @@
+"use client";
+import {useState} from "react";
+export default function Home(){
+ const [file,setFile]=useState<File|null>(null),[busy,setBusy]=useState(false),[msg,setMsg]=useState("");
+ async function create(){if(!file)return;setBusy(true);setMsg("");try{const f=new FormData();f.append("video",file);const r=await fetch("/api/jobs",{method:"POST",body:f});const j=await r.json();if(!r.ok)throw Error(j.error);setMsg("Upload ပြီးပါပြီ။ Job ID: "+j.id+" — Cloud AI worker ချိတ်ဆက်ရန် အသင့်ဖြစ်ပါပြီ။")}catch(e){setMsg(e instanceof Error?e.message:"အမှားဖြစ်နေပါတယ်")}finally{setBusy(false)}}
+ return <main><header><b>MV</b><span>MYANMAR AI VIDEO STUDIO</span></header><section><small>AI VIDEO PRODUCTION</small><h1>မူရင်း Video ကနေ<br/><em>မြန်မာ Video အသစ်</em></h1><p>အကြောင်းအရာကို နားလည်ပြီး မြန်မာလို ဇာတ်ကြောင်းအသစ်၊ Human-style VO နဲ့ Editing ပြုလုပ်ရန်။</p></section><article><label className="upload">↑<strong>{file?file.name:"UPLOAD VIDEO"}</strong><small>MP4 / MOV / WEBM</small><input type="file" accept="video/mp4,video/quicktime,video/webm" onChange={e=>setFile(e.target.files?.[0]||null)}/></label><button disabled={!file||busy} onClick={create}>{busy?"UPLOADING…":"CREATE VIDEO"}</button>{msg&&<p className="msg">{msg}</p>}</article><footer>1080 × 1920 · 30 FPS · MP4 · Burmese Voiceover · Captions Optional</footer></main>
+}

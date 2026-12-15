@@ -1,0 +1,2 @@
+import React from "react";import {Composition} from "remotion";
+export const Root=()=> <Composition id="Main" component={()=><div style={{width:"100%",height:"100%",background:"#10182b",color:"white",display:"grid",placeItems:"center",fontSize:60}}>Myanmar AI Video Studio</div>} durationInFrames={150} fps={30} width={1080} height={1920}/>;
